@@ -1,0 +1,119 @@
+/* ===== GLOBAL ===== */
+body {
+    background: #f5f7fb;
+    font-family: 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* ===== HERO ===== */
+.hero {
+    background: linear-gradient(90deg, #1e73ea, #6f2bff);
+    color: white;
+    padding: 80px;
+    text-align: center;
+    border-radius: 15px;
+}
+
+/* ===== CARD ===== */
+.card {
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+/* ===== PROJECT CARD ===== */
+.project-card {
+    padding: 15px;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* ===== TEXT ===== */
+.project-title {
+    font-weight: bold;
+    font-size: 16px;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.project-org {
+    color: #777;
+    font-size: 14px;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    border-radius: 0 0 10px 10px;
+}
+
+/* ===== TAB ===== */
+.nav-tabs {
+    border-bottom: none;
+    gap: 10px;
+}
+
+.nav-tabs .nav-link {
+    border: none;
+    background: #f1f3f5;
+    color: #555;
+    border-radius: 12px;
+    padding: 8px 18px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-tabs .nav-link:hover {
+    background: #e9ecef;
+}
+
+.nav-tabs .nav-link.active {
+    background: linear-gradient(90deg, #0d6efd, #4dabf7);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* ===== SEARCH ===== */
+.search-box {
+    border-radius: 30px;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    transition: 0.3s;
+}
+
+.search-box:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 8px rgba(13,110,253,0.3);
+}
+
+/* ===== BUTTON ===== */
+.btn {
+    border-radius: 20px;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+/* ===== TITLE ===== */
+.page-title {
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ===== ALERT ===== */
+.alert {
+    border-radius: 10px;
+}

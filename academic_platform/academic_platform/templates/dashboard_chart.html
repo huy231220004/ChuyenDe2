@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3 class="mb-4">📊 Thống kê người tham gia cuộc thi</h3>
+
+<div class="card shadow-sm p-4">
+
+<canvas id="myChart"></canvas>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+fetch("/dashboard_data")
+.then(response => response.json())
+.then(data => {
+
+const ctx = document.getElementById('myChart');
+
+new Chart(ctx, {
+
+type: 'bar',
+
+data: {
+labels: data.labels,
+datasets: [{
+label: 'Số người tham gia',
+data: data.values
+}]
+},
+
+options: {
+responsive: true,
+plugins: {
+legend: {
+display: true
+}
+}
+}
+
+});
+
+});
+
+</script>
+
+{% endblock %}

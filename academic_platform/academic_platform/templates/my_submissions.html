@@ -1,0 +1,70 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"> Bài đã nộp của tôi</h5>
+    </div>
+
+    <div class="card-body">
+
+        {% if data %}
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Cuộc thi</th>
+                        <th>File</th>
+                        <th>Ngày nộp</th>
+                        <th class="text-center">Hành động</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for row in data %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>
+                            <span class="badge bg-info">
+                                ID {{ row.competition_id }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <i class="bi bi-file-earmark-text"></i>
+                            {{ row.file_path.split('/')[-1] }}
+                        </td>
+
+                        <td>
+                            <span class="text-muted">
+                                {{ row.submitted_at }}
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+                            <a href="/submission/download/{{ row.id }}"
+                               class="btn btn-sm btn-success">
+                               ⬇ Download
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+            <div class="text-center p-4 text-muted">
+                 Bạn chưa nộp bài nào
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h3>📌 Đăng dự án học thuật</h3>
+
+<!-- Hiển thị thông báo -->
+{% with messages = get_flashed_messages() %}
+  {% for msg in messages %}
+    <div class="alert alert-info">{{ msg }}</div>
+  {% endfor %}
+{% endwith %}
+
+<form method="POST">
+
+<div class="mb-3">
+<label>Tên dự án</label>
+<input type="text" name="title" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>Đơn vị tổ chức</label>
+<input type="text" name="organization" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>Mô tả</label>
+<textarea name="description" class="form-control"></textarea>
+</div>
+
+<div class="mb-3">
+<label>Giải thưởng</label>
+<input type="text" name="prize" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Thời gian bắt đầu đăng ký</label>
+<input type="date" name="register_start" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>Thời gian kết thúc đăng ký</label>
+<input type="date" name="register_end" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>Deadline</label>
+<input type="date" name="deadline" class="form-control">
+</div>
+
+<button class="btn btn-success">
+🚀 Đăng dự án
+</button>
+
+<a href="/dashboard" class="btn btn-secondary">
+← Quay lại
+</a>
+
+</form>
+
+</div>
+
+{% endblock %}

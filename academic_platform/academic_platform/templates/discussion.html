@@ -1,0 +1,77 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h3>💬 Trao đổi học thuật</h3>
+
+<hr>
+
+<h5>Đăng bài thảo luận</h5>
+
+<form method="POST" action="/add_discussion">
+
+    <!-- ❌ BỎ TITLE -->
+    <!-- <input type="text" name="title"> -->
+
+    <div class="mb-3">
+        <textarea name="content" class="form-control" placeholder="Nội dung thảo luận" required></textarea>
+    </div>
+
+    <button class="btn btn-primary">
+        Đăng bài
+    </button>
+
+</form>
+
+<hr>
+
+<h5>Danh sách thảo luận</h5>
+
+{% for d in discussions %}
+    <div class="card mb-3 p-3">
+
+        <!-- 🔥 Nội dung -->
+        <p>{{ d.content }}</p>
+
+        <!-- 🔥 Tên người đăng -->
+        <small class="text-muted">
+            Đăng bởi: <b>{{ d.fullname }}</b> | {{ d.created_at }}
+        </small>
+
+        <!-- 🔥 Like -->
+        <div class="mt-2">
+            <a href="/like/{{ d.id }}" class="btn btn-primary btn-sm">
+                👍 {{ d.like_count }}
+            </a>
+        </div>
+
+        <!-- ================= COMMENT ================= -->
+
+        <!-- 🔥 FORM COMMENT -->
+        <form method="POST" action="/comment" class="mt-2">
+            <input type="hidden" name="discussion_id" value="{{ d.id }}">
+            <textarea name="content" class="form-control" placeholder="Nhập bình luận..." required></textarea>
+            <button class="btn btn-sm btn-success mt-1">Bình luận</button>
+        </form>
+
+        <!-- 🔥 HIỂN THỊ COMMENT -->
+        <div class="mt-2">
+            {% for c in comments %}
+                {% if c.discussion_id == d.id %}
+                    <div class="border p-2 mt-1 rounded bg-light">
+                        <b>{{ c.fullname }}</b>: {{ c.content }}
+                        <br>
+                        <small>{{ c.created_at }}</small>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+    </div>
+{% endfor %}
+
+</div>
+
+{% endblock %}

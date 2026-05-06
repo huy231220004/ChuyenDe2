@@ -1,0 +1,63 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h3 class="mb-4">🏆 Cuộc thi đã tham gia</h3>
+
+<table class="table table-bordered table-hover">
+
+    <thead class="table-light">
+        <tr>
+            <th>Tên cuộc thi</th>
+            <th>Đơn vị tổ chức</th>
+            <th>Deadline</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% if competitions %}
+
+        {% for c in competitions %}
+        <tr>
+
+            <!-- c = (id, title, organization, deadline) -->
+            <td>{{ c[1] }}</td>
+            <td>{{ c[2] }}</td>
+            <td>{{ c[3] }}</td>
+
+            <td>
+                <!-- LUÔN cho nộp (vì bạn chưa query status) -->
+                <a href="{{ url_for('submission.submit', competition_id=c[0]) }}" 
+                   class="btn btn-primary">
+                    Nộp bài
+                </a>
+            </td>
+
+        </tr>
+        {% endfor %}
+
+    {% else %}
+
+        <tr>
+            <td colspan="4" class="text-center text-muted">
+                😢 Bạn chưa tham gia cuộc thi nào
+            </td>
+        </tr>
+
+    {% endif %}
+
+    </tbody>
+
+</table>
+
+<a href="/dashboard" class="btn btn-secondary">
+    ← Quay lại
+</a>
+
+</div>
+
+{% endblock %}
